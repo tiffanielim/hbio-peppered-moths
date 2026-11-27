@@ -22,11 +22,19 @@ function random(min, max) {
   return min + Math.random() * (max - min);
 }
 
+// Colors the trunk and its strokes to match barkShade.
+// Each stroke keeps its own offset, so the texture stays the same.
+function recolorBark() {
+  trunk.setAttribute("fill", shadeToColor(barkShade));
+  for (const stroke of barkStrokes) {
+    stroke.element.setAttribute("stroke", shadeToColor(barkShade + stroke.offset));
+  }
+}
+
 // Draw the trunk: straight sides, with roots that spread out at the bottom
 const tree = document.getElementById("tree");
 const trunk = document.createElementNS(SVG_NS, "path");
 trunk.setAttribute("d", `M${TRUNK_LEFT} 0 H${TRUNK_RIGHT} V420 Q305 455 335 ${TRUNK_BOTTOM} H65 Q95 455 ${TRUNK_LEFT} 420 Z`);
-trunk.setAttribute("fill", shadeToColor(barkShade));
 tree.appendChild(trunk);
 
 // Draw the bark texture: wavy vertical strokes
@@ -41,13 +49,13 @@ for (let i = 0; i < STROKE_COUNT; i++) {
   const stroke = document.createElementNS(SVG_NS, "path");
   stroke.setAttribute("d", `M${x} ${y} q${wave} ${step / 2} 0 ${step} t0 ${step} t0 ${step} t0 ${step}`);
   stroke.setAttribute("fill", "none");
-  stroke.setAttribute("stroke", shadeToColor(barkShade + offset));
   stroke.setAttribute("stroke-width", random(1.5, 4));
   stroke.setAttribute("stroke-linecap", "round");
   tree.appendChild(stroke);
 
   barkStrokes.push({ element: stroke, offset: offset });
 }
+recolorBark();
 
 // Show the counters
 document.getElementById("generation").textContent = generation;
