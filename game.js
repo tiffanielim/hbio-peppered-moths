@@ -4,6 +4,7 @@ const TRUNK_LEFT = 100;
 const TRUNK_RIGHT = 300;
 const TRUNK_BOTTOM = 470;
 const LIGHT_BARK = 85;
+const DARK_BARK = 15;
 const STROKE_COUNT = 60;
 const STROKE_OFFSET = 14; // how much lighter or darker than the bark a stroke can be
 
@@ -64,4 +65,10 @@ document.getElementById("eaten").textContent = eaten;
 // Start button: style.css does the zoom
 document.getElementById("start").addEventListener("click", function () {
   document.body.classList.add("playing");
+});
+
+// Switch bark button: flips between light and dark bark
+document.getElementById("switch-bark").addEventListener("click", function () {
+  barkShade = barkShade === LIGHT_BARK ? DARK_BARK : LIGHT_BARK;
+  recolorBark();
 });

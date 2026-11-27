@@ -57,8 +57,18 @@ h1 {
   cursor: pointer;
 }
 
+#switch-bark {
+  display: block;
+  margin: 12px auto 0;
+  padding: 10px 20px;
+  font: inherit;
+  cursor: pointer;
+  visibility: hidden;
+}
+
 /* After Start is clicked */
-.playing .counters {
+.playing .counters,
+.playing #switch-bark {
   visibility: visible;
 }
 
