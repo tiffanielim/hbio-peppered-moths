@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peppered Moth Hunt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Peppered Moth Hunt</h1>
+
+    <div class="counters">
+      <span>Generation: <strong id="generation"></strong></span>
+      <span>Eaten: <strong id="eaten"></strong></span>
+    </div>
+
+    <div class="stage">
+      <svg viewBox="0 0 400 500">
+        <g id="scene">
+          <!-- Sky and clouds -->
+          <rect width="400" height="500" fill="#cfe3ee" />
+          <g fill="#f4f8fa">
+            <ellipse cx="52" cy="90" rx="34" ry="11" />
+            <ellipse cx="70" cy="80" rx="22" ry="12" />
+            <ellipse cx="345" cy="125" rx="36" ry="11" />
+            <ellipse cx="330" cy="115" rx="20" ry="12" />
+          </g>
+
+          <!-- Far hills -->
+          <path d="M0 320 Q90 265 200 305 T400 280 V500 H0 Z" fill="#b4c9b4" />
+
+          <!-- Factory -->
+          <g fill="#9a7d72">
+            <rect x="46" y="215" width="13" height="90" />
+            <rect x="72" y="235" width="13" height="70" />
+          </g>
+          <path d="M14 375 V300 L38 282 V300 L62 282 V300 L86 282 V375 Z" fill="#a98b7e" />
+          <g fill="#e9dcc0">
+            <rect x="22" y="314" width="12" height="14" />
+            <rect x="44" y="314" width="12" height="14" />
+            <rect x="66" y="314" width="12" height="14" />
+          </g>
+
+          <!-- Near field -->
+          <path d="M0 365 Q110 340 210 358 T400 350 V500 H0 Z" fill="#9dba93" />
+
+          <!-- Trees in the back -->
+          <g fill="#8d7f70">
+            <rect x="319" y="300" width="8" height="68" />
+            <rect x="351" y="312" width="7" height="60" />
+            <rect x="382" y="295" width="8" height="75" />
+            <rect x="3" y="345" width="6" height="42" />
+            <rect x="92" y="335" width="6" height="36" />
+          </g>
+          <g fill="#85a67d">
+            <ellipse cx="323" cy="275" rx="21" ry="38" />
+            <ellipse cx="354" cy="292" rx="18" ry="32" />
+            <ellipse cx="386" cy="266" rx="23" ry="42" />
+            <ellipse cx="6" cy="330" rx="14" ry="26" />
+            <ellipse cx="95" cy="322" rx="13" ry="24" />
+          </g>
+
+          <!-- Main tree, drawn by game.js -->
+          <g id="tree"></g>
+        </g>
+      </svg>
+
+      <button id="start">Start</button>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #222;
+  background: #fafafa;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.counters {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  visibility: hidden;
+}
+
+.stage {
+  position: relative;
+}
+
+.stage svg {
+  display: block;
+  width: 100%;
+}
+
+#scene {
+  transform-origin: 200px 250px; /* center of the viewBox */
+  transition: transform 1s ease-in-out;
+}
+
+#start {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 14px 40px;
+  font: inherit;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  background: #3d5a3d;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* After Start is clicked */
+.playing .counters {
+  visibility: visible;
+}
+
+.playing #scene {
+  transform: scale(1.25);
+}
+
+.playing #start {
+  display: none;
+}
