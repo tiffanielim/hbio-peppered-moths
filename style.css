@@ -72,6 +72,60 @@ h1 {
   cursor: pointer;
 }
 
+/* Bark fades to its new color when the factories start or stop */
+#tree path {
+  transition: fill 1s, stroke 1s;
+}
+
+/* Sky goes hazy while the factories run */
+#sky,
+#clouds {
+  transition: fill 1s;
+}
+
+.smoky #sky {
+  fill: #b9b7b0;
+}
+
+.smoky #clouds {
+  fill: #d2d0ca;
+}
+
+/* Smoke puffs rise, grow and fade, one after another */
+.smoke {
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.smoky .smoke {
+  opacity: 0.9;
+}
+
+.smoke circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: puff 3s linear infinite;
+}
+
+.smoke circle:nth-child(3n + 2) {
+  animation-delay: -1s;
+}
+
+.smoke circle:nth-child(3n + 3) {
+  animation-delay: -2s;
+}
+
+@keyframes puff {
+  from {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(14px, -60px) scale(2);
+    opacity: 0;
+  }
+}
+
 /* Average color scale */
 .layout {
   display: grid;

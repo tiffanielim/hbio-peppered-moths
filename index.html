@@ -21,8 +21,8 @@
           <svg viewBox="0 0 400 500">
             <g id="scene">
               <!-- Sky and clouds -->
-              <rect width="400" height="500" fill="#cfe3ee" />
-              <g fill="#f4f8fa">
+              <rect id="sky" width="400" height="500" fill="#cfe3ee" />
+              <g id="clouds" fill="#f4f8fa">
                 <ellipse cx="52" cy="90" rx="34" ry="11" />
                 <ellipse cx="70" cy="80" rx="22" ry="12" />
                 <ellipse cx="345" cy="125" rx="36" ry="11" />
@@ -42,6 +42,16 @@
                 <rect x="22" y="314" width="12" height="14" />
                 <rect x="44" y="314" width="12" height="14" />
                 <rect x="66" y="314" width="12" height="14" />
+              </g>
+
+              <!-- Factory smoke, only shown when the factories are running -->
+              <g class="smoke" fill="#8a8580">
+                <circle cx="52" cy="212" r="7" />
+                <circle cx="52" cy="212" r="7" />
+                <circle cx="52" cy="212" r="7" />
+                <circle cx="78" cy="232" r="7" />
+                <circle cx="78" cy="232" r="7" />
+                <circle cx="78" cy="232" r="7" />
               </g>
 
               <!-- Near field -->
@@ -76,7 +86,7 @@
 
         <div class="controls">
           <button id="end-round">I can't find any more</button>
-          <button id="switch-bark">Switch bark color</button>
+          <button id="switch-bark">Start the factories</button>
         </div>
       </div>
 

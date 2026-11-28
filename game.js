@@ -38,10 +38,11 @@ function random(min, max) {
 
 // Colors the trunk and its strokes to match barkShade.
 // Each stroke keeps its own offset, so the texture stays the same.
+// Uses style (not attributes) so the 1s fade in style.css applies.
 function recolorBark() {
-  trunk.setAttribute("fill", shadeToColor(barkShade));
+  trunk.style.fill = shadeToColor(barkShade);
   for (const stroke of barkStrokes) {
-    stroke.element.setAttribute("stroke", shadeToColor(barkShade + stroke.offset));
+    stroke.element.style.stroke = shadeToColor(barkShade + stroke.offset);
   }
 }
 
@@ -187,9 +188,13 @@ document.getElementById("start").addEventListener("click", function () {
   document.body.classList.add("playing");
 });
 
-// Switch bark button: flips between light and dark bark
+// Factory button: starting the factories darkens the bark with soot and fills
+// the sky with smoke; cleaning up the air turns it light again.
 document.getElementById("switch-bark").addEventListener("click", function () {
   barkShade = barkShade === LIGHT_BARK ? DARK_BARK : LIGHT_BARK;
+  const smoky = barkShade === DARK_BARK;
+  document.body.classList.toggle("smoky", smoky);
+  this.textContent = smoky ? "Clean up the air" : "Start the factories";
   recolorBark();
   drawShadeBar();
 });
