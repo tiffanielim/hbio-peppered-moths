@@ -88,6 +88,7 @@ function drawMoth(moth) {
     if (eaten === QUOTA) {
       document.getElementById("end-round").textContent = "Next generation";
     }
+    drawShadeBar();
   });
 
   document.getElementById("moths").appendChild(group);
@@ -118,9 +119,23 @@ function showGeneration() {
   }
   document.getElementById("generation").textContent = generation;
   document.getElementById("eaten").textContent = `${eaten} / ${QUOTA}`;
+  drawShadeBar();
 
   const average = moths.reduce((sum, moth) => sum + moth.shade, 0) / moths.length;
   console.log(`Generation ${generation}: average shade ${average.toFixed(1)}`);
+}
+
+// Updates the color scale: moves the little moth to the living moths'
+// average shade and colors it, and moves the bark tag to the bark's shade.
+// The scale runs from x = 10 (shade 0) to x = 290 (shade 100).
+function drawShadeBar() {
+  const alive = moths.filter((moth) => moth.alive);
+  const average = alive.reduce((sum, moth) => sum + moth.shade, 0) / alive.length;
+
+  document.getElementById("average-marker").style.transform = `translateX(${10 + average * 2.8}px)`;
+  document.getElementById("average-moth").setAttribute("fill", shadeToColor(average));
+  document.getElementById("bark-marker").style.transform = `translateX(${10 + barkShade * 2.8}px)`;
+  document.getElementById("alive-count").textContent = alive.length;
 }
 
 function endRound() {
@@ -157,6 +172,10 @@ for (let i = 0; i < STROKE_COUNT; i++) {
 }
 recolorBark();
 
+// Color scale, from the darkest to the lightest moth
+document.getElementById("darkest").setAttribute("stop-color", shadeToColor(0));
+document.getElementById("lightest").setAttribute("stop-color", shadeToColor(100));
+
 // Starting population: mostly light moths
 for (let i = 0; i < N; i++) {
   moths.push(makeMoth(random(START_MIN_SHADE, START_MAX_SHADE)));
@@ -172,6 +191,7 @@ document.getElementById("start").addEventListener("click", function () {
 document.getElementById("switch-bark").addEventListener("click", function () {
   barkShade = barkShade === LIGHT_BARK ? DARK_BARK : LIGHT_BARK;
   recolorBark();
+  drawShadeBar();
 });
 
 // "I can't find any more" button ends the round early.

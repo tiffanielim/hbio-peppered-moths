@@ -72,6 +72,63 @@ h1 {
   cursor: pointer;
 }
 
+/* Average color scale */
+.layout {
+  display: grid;
+  gap: 16px;
+}
+
+.chart {
+  padding: 14px 16px 16px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 10px rgba(80, 60, 40, 0.1);
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  visibility: hidden;
+}
+
+.chart h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.chart .badge {
+  padding: 2px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b5a4a;
+  background: #f3ede6;
+  border-radius: 999px;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* The average moth slides along the scale as moths are eaten */
+#average-marker {
+  transition: transform 0.4s ease-out;
+}
+
+/* Wide screens: color scale beside the tree */
+@media (min-width: 760px) {
+  main {
+    max-width: 880px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 480px) minmax(0, 340px);
+    justify-content: center;
+    align-items: start;
+  }
+}
+
 /* Moths can't be eaten until Start is clicked */
 #moths {
   pointer-events: none;
@@ -89,7 +146,8 @@ h1 {
 
 /* After Start is clicked */
 .playing .counters,
-.playing .controls {
+.playing .controls,
+.playing .chart {
   visibility: visible;
 }
 
