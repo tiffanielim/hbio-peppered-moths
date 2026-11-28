@@ -5,7 +5,7 @@ const TRUNK_RIGHT = 300;
 const TRUNK_BOTTOM = 470;
 const LIGHT_BARK = 85;
 const DARK_BARK = 15;
-const STROKE_COUNT = 60;
+const STROKE_COUNT = 120;
 const STROKE_OFFSET = 14; // how much lighter or darker than the bark a stroke can be
 const MOTH_RADIUS = 16; // half the moth's width; also the tap area
 const MOTH_SPACING = 34; // closest two moth centers can be, so they never overlap
@@ -14,6 +14,11 @@ const MOTH_BOTTOM = 430;
 const N = 30; // moths per generation
 const START_MIN_SHADE = 55;
 const START_MAX_SHADE = 100;
+const QUOTA = 8; // moths the bird eats each round
+const MUTATION = 8; // each baby's shade is its parent's, plus or minus up to this
+const BIG_MUTATION_CHANCE = 0.08; // chance of a bigger random change...
+const BIG_MUTATION = 30; // ...of plus or minus up to this
+const BABY_DISTANCE = 50; // babies land within this distance of their parent, if there's room
 
 // Game state
 let barkShade = LIGHT_BARK;
@@ -40,13 +45,20 @@ function recolorBark() {
   }
 }
 
-// Makes a moth with this shade at a random spot on the trunk
-// that isn't too close to any other moth.
-function makeMoth(shade) {
+// Makes a moth with this shade at a spot on the trunk that isn't too close
+// to any other moth. If it has a parent, it tries to land near the parent first.
+function makeMoth(shade, parent) {
   let x, y;
   for (let tries = 0; tries < 1000; tries++) {
-    x = random(TRUNK_LEFT + MOTH_RADIUS, TRUNK_RIGHT - MOTH_RADIUS);
-    y = random(MOTH_TOP, MOTH_BOTTOM);
+    if (parent && tries < 200) {
+      x = parent.x + random(-BABY_DISTANCE, BABY_DISTANCE);
+      y = parent.y + random(-BABY_DISTANCE, BABY_DISTANCE);
+      x = Math.min(TRUNK_RIGHT - MOTH_RADIUS, Math.max(TRUNK_LEFT + MOTH_RADIUS, x)); // stay on the trunk
+      y = Math.min(MOTH_BOTTOM, Math.max(MOTH_TOP, y));
+    } else {
+      x = random(TRUNK_LEFT + MOTH_RADIUS, TRUNK_RIGHT - MOTH_RADIUS);
+      y = random(MOTH_TOP, MOTH_BOTTOM);
+    }
     const tooClose = moths.some((other) => Math.hypot(other.x - x, other.y - y) < MOTH_SPACING);
     if (!tooClose) break;
   }
@@ -65,8 +77,58 @@ function drawMoth(moth) {
     <ellipse cx="8" cy="1" rx="8" ry="6" transform="rotate(20 8 1)" />
     <ellipse cx="0" cy="0" rx="2" ry="8" />
   `;
+
+  // Clicking a moth eats it
+  group.addEventListener("click", function () {
+    if (!moth.alive || eaten >= QUOTA) return;
+    moth.alive = false;
+    group.classList.add("eaten");
+    eaten++;
+    document.getElementById("eaten").textContent = `${eaten} / ${QUOTA}`;
+    if (eaten === QUOTA) {
+      document.getElementById("end-round").textContent = "Next generation";
+    }
+  });
+
   document.getElementById("moths").appendChild(group);
   return group;
+}
+
+// Builds the next generation: each baby copies a random survivor's shade,
+// with a small random change (mutation), and lands near that survivor.
+function nextGeneration() {
+  const survivors = moths.filter((moth) => moth.alive);
+  moths = [];
+  for (let i = 0; i < N; i++) {
+    const parent = survivors[Math.floor(Math.random() * survivors.length)];
+    let shade = parent.shade + random(-MUTATION, MUTATION);
+    if (Math.random() < BIG_MUTATION_CHANCE) {
+      shade += random(-BIG_MUTATION, BIG_MUTATION);
+    }
+    shade = Math.min(100, Math.max(0, shade));
+    moths.push(makeMoth(shade, parent));
+  }
+}
+
+// Draws the current generation, updates the counters and logs the average shade
+function showGeneration() {
+  document.getElementById("moths").innerHTML = "";
+  for (const moth of moths) {
+    drawMoth(moth);
+  }
+  document.getElementById("generation").textContent = generation;
+  document.getElementById("eaten").textContent = `${eaten} / ${QUOTA}`;
+
+  const average = moths.reduce((sum, moth) => sum + moth.shade, 0) / moths.length;
+  console.log(`Generation ${generation}: average shade ${average.toFixed(1)}`);
+}
+
+function endRound() {
+  nextGeneration();
+  generation++;
+  eaten = 0;
+  showGeneration();
+  document.getElementById("end-round").textContent = "I can't find any more";
 }
 
 // Draw the trunk: straight sides, with roots that spread out at the bottom
@@ -99,13 +161,7 @@ recolorBark();
 for (let i = 0; i < N; i++) {
   moths.push(makeMoth(random(START_MIN_SHADE, START_MAX_SHADE)));
 }
-for (const moth of moths) {
-  drawMoth(moth);
-}
-
-// Show the counters
-document.getElementById("generation").textContent = generation;
-document.getElementById("eaten").textContent = eaten;
+showGeneration();
 
 // Start button: style.css does the zoom
 document.getElementById("start").addEventListener("click", function () {
@@ -117,3 +173,7 @@ document.getElementById("switch-bark").addEventListener("click", function () {
   barkShade = barkShade === LIGHT_BARK ? DARK_BARK : LIGHT_BARK;
   recolorBark();
 });
+
+// "I can't find any more" button ends the round early.
+// Once the bird has eaten its quota, the same button says "Next generation".
+document.getElementById("end-round").addEventListener("click", endRound);

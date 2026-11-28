@@ -57,19 +57,44 @@ h1 {
   cursor: pointer;
 }
 
-#switch-bark {
-  display: block;
-  margin: 12px auto 0;
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  visibility: hidden;
+}
+
+.controls button {
   padding: 10px 20px;
   font: inherit;
   cursor: pointer;
-  visibility: hidden;
+}
+
+/* Moths can't be eaten until Start is clicked */
+#moths {
+  pointer-events: none;
+}
+
+#moths g {
+  cursor: pointer;
+  transition: opacity 0.4s;
+}
+
+#moths g.eaten {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* After Start is clicked */
 .playing .counters,
-.playing #switch-bark {
+.playing .controls {
   visibility: visible;
+}
+
+.playing #moths {
+  pointer-events: auto;
 }
 
 .playing #scene {
