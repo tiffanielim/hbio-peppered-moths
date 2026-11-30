@@ -6,7 +6,7 @@ Every moth and the bark get a shade from **0 (darkest)** to **100 (lightest)**. 
 
 ## Play it
 
-**Live site:** 
+**Live site:** https://tiffanielim.github.io/hbio-peppered-moths/
 
 It works on a phone or a computer. Tap the moths you can spot, press **Next generation**, and try **Start the factories** after a few rounds.
 
