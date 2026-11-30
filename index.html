@@ -17,6 +17,14 @@
           <span>Eaten: <strong id="eaten"></strong></span>
         </div>
 
+        <!-- The four steps of natural selection; game.js highlights the current one -->
+        <ol class="cycle">
+          <li>Different shades <small>(variation)</small></li>
+          <li>Bird eats the visible ones <small>(selection)</small></li>
+          <li>Survivors have babies <small>(inheritance)</small></li>
+          <li>New generation</li>
+        </ol>
+
         <div class="stage">
           <svg viewBox="0 0 400 500">
             <g id="scene">
@@ -81,8 +89,31 @@
             </g>
           </svg>
 
-          <button id="start">Start</button>
+          <!-- Start screen -->
+          <div id="intro" class="card-over">
+            <p><b>You are a hungry bird.</b> Peppered moths rest on tree bark during the day.</p>
+            <p>Tap the moths you can spot to eat them. The ones you miss survive and have babies.</p>
+            <p>Watch what happens to the moths over many generations, and what changes when the factories start.</p>
+            <button id="start">Start</button>
+          </div>
+
+          <!-- Asked before the bark changes; game.js fills in the question -->
+          <div id="predict" class="card-over" hidden>
+            <p id="predict-question"></p>
+            <div class="choices">
+              <button>Light moths</button>
+              <button>Dark moths</button>
+              <button>No difference</button>
+            </div>
+          </div>
         </div>
+
+        <!-- What is happening right now, set by game.js -->
+        <p id="caption" class="caption"></p>
+        <p id="note" class="note" hidden>
+          <b>No moth ever changes its color.</b> The bird removes some moths, and the survivors
+          have babies that look like them. The <b>population</b> changes, not the individual moths.
+        </p>
 
         <div class="controls">
           <button id="end-round">I can't find any more</button>
@@ -90,43 +121,154 @@
         </div>
       </div>
 
-      <!-- Average moth color on a dark-to-light scale, drawn by game.js -->
-      <section class="chart">
-        <h2>Average moth color <span class="badge"><span id="alive-count"></span> alive</span></h2>
-        <svg viewBox="-10 0 320 86">
-          <defs>
-            <!-- Colors set by game.js, from shadeToColor() -->
-            <linearGradient id="shade-scale">
-              <stop id="darkest" offset="0" />
-              <stop id="lightest" offset="1" />
-            </linearGradient>
-          </defs>
+      <div class="side">
+        <!-- About the real peppered moth, split into tabs (game.js switches them) -->
+        <section class="about">
+          <h2>About the real peppered moth</h2>
+          <div class="tabs" role="tablist">
+            <button role="tab" aria-selected="true" data-tab="story">Real story</button>
+            <button role="tab" aria-selected="false" data-tab="variation">Variation</button>
+            <button role="tab" aria-selected="false" data-tab="selection">Selection</button>
+            <button role="tab" aria-selected="false" data-tab="inheritance">Inheritance</button>
+            <button role="tab" aria-selected="false" data-tab="fitness">Fitness</button>
+            <button role="tab" aria-selected="false" data-tab="simplifications">Simplifications</button>
+          </div>
 
-          <!-- Shade scale from darkest to lightest -->
-          <rect x="10" y="42" width="280" height="18" rx="9" fill="url(#shade-scale)" />
-          <text x="20" y="55" fill="#f4f1ec">darker</text>
-          <text x="280" y="55" text-anchor="end" fill="#4a4038">lighter</text>
+          <div class="tab-panel" id="story" role="tabpanel">
+            <p>
+              The peppered moth (<i>Biston betularia</i>) rests on tree trunks during the day,
+              where birds hunt it by sight.
+            </p>
+            <p>
+              In the 1800s, factories in England burned coal. Soot darkened tree bark and killed the
+              pale lichens that grew on it. A dark form of the moth, first recorded near Manchester
+              in 1848, became most of the population near industrial cities by the end of the century.
+            </p>
+            <p>
+              After clean-air laws (UK, 1956), the bark slowly got lighter again, and the dark form
+              became rare.
+            </p>
+          </div>
 
-          <!-- A little moth in the average color, pointing at the scale -->
-          <g id="average-marker">
-            <text y="10" text-anchor="middle" fill="#6b5a4a">average</text>
-            <g id="average-moth" stroke="#6b5a4a" stroke-width="1">
-              <ellipse cx="-7" cy="25" rx="8" ry="6" transform="rotate(-20 -7 25)" />
-              <ellipse cx="7" cy="25" rx="8" ry="6" transform="rotate(20 7 25)" />
-              <ellipse cx="0" cy="24" rx="2" ry="7" />
+          <div class="tab-panel" id="variation" role="tabpanel" hidden>
+            <h3>Moths differ</h3>
+            <p>No two moths look exactly alike. Some are lighter and some are darker.</p>
+            <p><b>In the game:</b> every moth has its own shade.</p>
+            <p>
+              <b>Real moths:</b> most peppered moths were pale with black "pepper" speckles, which is
+              where the name comes from. A rare few were almost all black.
+            </p>
+          </div>
+
+          <div class="tab-panel" id="selection" role="tabpanel" hidden>
+            <h3>The bird eats what it sees</h3>
+            <p>
+              Birds hunt by sight, so they catch the moths that stand out. Those moths are removed
+              before they can have babies.
+            </p>
+            <p><b>In the game:</b> you are the bird. The moths you can't find get to survive.</p>
+            <p>
+              <b>Real moths:</b> in the 1950s, experiments by Bernard Kettlewell, a British doctor and
+              moth expert, showed that birds ate more of the moths that stood out against the bark.
+              Michael Majerus, a geneticist at the University of Cambridge, repeated the work in the
+              2000s and found the same thing.
+            </p>
+          </div>
+
+          <div class="tab-panel" id="inheritance" role="tabpanel" hidden>
+            <h3>Babies look like their parent</h3>
+            <p>
+              Babies get their color from their parents, so the survivors pass on their look.
+              Sometimes a baby comes out a little different, just by chance. That's a <b>mutation</b>.
+            </p>
+            <p><b>In the game:</b> babies appear next to their parent, with almost the same shade.</p>
+            <p>
+              <b>Real moths:</b> in 2016, scientists found what causes the dark form: a piece of extra
+              DNA inserted into a gene called <i>cortex</i>, which helps control the color pattern on a
+              moth's wings. This change happened by chance, around 1819, before the soot gave dark
+              moths an advantage.
+            </p>
+            <p>
+              So the moths did <b>not</b> turn dark because of the soot. The dark variation already
+              existed by chance. Then the environment changed and <b>favored</b> it: dark moths were
+              eaten less, had more babies, and became common.
+            </p>
+          </div>
+
+          <div class="tab-panel" id="fitness" role="tabpanel" hidden>
+            <h3>Depends on the bark</h3>
+            <p>
+              <b>Fitness</b> means how well a living thing survives and has babies in a particular
+              environment, not how strong it is. A dark moth is fit on sooty bark and unfit on clean bark.
+            </p>
+            <p><b>In the game:</b> watch the average moth move toward the bark on the color bar.</p>
+          </div>
+
+          <div class="tab-panel" id="simplifications" role="tabpanel" hidden>
+            <h3>What this game simplifies</h3>
+            <ul>
+              <li>Real peppered moths mostly come in two forms, light and dark (plus a few in between).
+                This game uses a smooth range of shades so the change is easier to see.</li>
+              <li>Here each baby has one parent. Real moths have two, and the dark form is passed on
+                by a dominant version of the gene.</li>
+              <li>Birds aren't the only reason moths die, and the real change took decades,
+                not a few rounds.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Average moth color on a dark-to-light scale, drawn by game.js -->
+        <section class="chart">
+          <h2>Average moth color <span class="badge"><span id="alive-count"></span> alive</span></h2>
+          <svg viewBox="-10 0 320 86">
+            <defs>
+              <!-- Colors set by game.js, from shadeToColor() -->
+              <linearGradient id="shade-scale">
+                <stop id="darkest" offset="0" />
+                <stop id="lightest" offset="1" />
+              </linearGradient>
+            </defs>
+
+            <!-- Shade scale from darkest to lightest -->
+            <rect x="10" y="42" width="280" height="18" rx="9" fill="url(#shade-scale)" />
+            <text x="20" y="55" fill="#f4f1ec">darker</text>
+            <text x="280" y="55" text-anchor="end" fill="#4a4038">lighter</text>
+
+            <!-- A little moth in the average color, pointing at the scale -->
+            <g id="average-marker">
+              <text y="10" text-anchor="middle" fill="#6b5a4a">average</text>
+              <g id="average-moth" stroke="#6b5a4a" stroke-width="1">
+                <ellipse cx="-7" cy="25" rx="8" ry="6" transform="rotate(-20 -7 25)" />
+                <ellipse cx="7" cy="25" rx="8" ry="6" transform="rotate(20 7 25)" />
+                <ellipse cx="0" cy="24" rx="2" ry="7" />
+              </g>
+              <path d="M-4 35 L0 40 L4 35 Z" fill="#6b5a4a" />
             </g>
-            <path d="M-4 35 L0 40 L4 35 Z" fill="#6b5a4a" />
-          </g>
 
-          <!-- Where the bark is on the scale -->
-          <g id="bark-marker">
-            <path d="M-5 68 L0 62 L5 68 Z" fill="#e76f51" />
-            <rect x="-20" y="67" width="40" height="16" rx="8" fill="#e76f51" />
-            <text y="79" text-anchor="middle" fill="#fff">bark</text>
-          </g>
-        </svg>
-      </section>
+            <!-- Where the bark is on the scale -->
+            <g id="bark-marker">
+              <path d="M-5 68 L0 62 L5 68 Z" fill="#e76f51" />
+              <rect x="-20" y="67" width="40" height="16" rx="8" fill="#e76f51" />
+              <text y="79" text-anchor="middle" fill="#fff">bark</text>
+            </g>
+          </svg>
+          <p class="scale-note">
+            The closer the <b>average</b> moth is to the <b>bark</b>, the better hidden the moths are.
+            Here, being hidden means surviving to have babies: higher <b>fitness</b>.
+          </p>
+        </section>
+      </div>
     </div>
+
+    <!-- About the maker -->
+    <footer class="maker">
+      <p>
+        Hi! I'm <b>Tiffanie Lim</b>, and I study computer science and business administration at USC.
+        When I heard the story of the peppered moths, I thought it was one of the clearest
+        examples of how variation and fitness work together. I built a game where you become the bird
+        and cause natural selection yourself.
+      </p>
+    </footer>
   </main>
 
   <script src="game.js"></script>
